@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#f7f7f5"
+    />
+    <meta
+      name="description"
+      content="Mr. Paul Motors — quality vehicles, honest pricing and a seamless buying experience."
+    />
+    <title>Mr. Paul Motors | Find Your Next Car</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="nav-wrap" id="top">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Mr. Paul Motors home">
+          <span class="brand-mark">MP</span>
+          <span><strong>Mr. Paul</strong><small>MOTORS</small></span>
+        </a>
+        <button
+          class="menu-toggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="nav-links">
+          <a class="active" href="#top">Home</a>
+          <a href="#inventory">Inventory</a>
+          <a href="#about">About us</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a
+          class="nav-cta"
+          href="https://wa.me/233559540439?text=Hello%20Mr.%20Paul%2C%20I%27m%20interested%20in%20your%20available%20cars"
+          target="_blank"
+          rel="noopener"
+        >
+          <i data-lucide="message-circle"></i><span>WhatsApp</span>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div class="hero-content">
+          <div class="eyebrow"><span></span> Premium cars, honest deals</div>
+          <h1>Drive the car<br /><em>you deserve.</em></h1>
+          <p class="hero-copy">
+            Discover carefully selected vehicles with transparent pricing and
+            support from first conversation to handover.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#inventory"
+              >Explore inventory <i data-lucide="arrow-up-right"></i
+            ></a>
+            <a class="btn btn-glass" href="tel:+233559540439"
+              ><i data-lucide="phone"></i> Speak to Paul</a
+            >
+          </div>
+          <div class="trust-row">
+            <div class="avatar-stack">
+              <span>G</span><span>K</span><span>A</span>
+            </div>
+            <div>
+              <div class="stars">★★★★★</div>
+              <small>Trusted by happy drivers</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="promo-glow"></div>
+          <div class="glass-card hero-card">
+            <img
+              src="assets/mr-paul-motors-promo.png"
+              alt="A selection of premium vehicles at Mr. Paul Motors"
+            />
+          </div>
+          <div class="floating-badge badge-year">
+            <strong>2026</strong><small>Ready for you</small>
+          </div>
+          <div class="floating-badge badge-rating">
+            <i data-lucide="badge-check"></i
+            ><span
+              ><strong>Verified</strong><small>Quality checked</small></span
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="stats container" aria-label="Company highlights">
+        <article><strong>150+</strong><span>Cars sold</span></article>
+        <article><strong>98%</strong><span>Happy customers</span></article>
+        <article><strong>12+</strong><span>Trusted brands</span></article>
+        <article><strong>5★</strong><span>Customer rating</span></article>
+      </section>
+
+      <section class="inventory-section" id="inventory">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow"><span></span> Available now</div>
+              <h2>Featured <em>inventory</em></h2>
+            </div>
+            <a
+              class="text-link"
+              href="https://wa.me/233559540439?text=Hi%20Mr.%20Paul%2C%20I%27d%20like%20to%20see%20all%20available%20cars"
+              target="_blank"
+              rel="noopener"
+              >View all cars <i data-lucide="arrow-right"></i
+            ></a>
+          </div>
+
+          <div class="filters" role="group" aria-label="Filter vehicles">
+            <button class="filter active" data-filter="all">
+              All vehicles
+            </button>
+            <button class="filter" data-filter="suv">SUV</button>
+            <button class="filter" data-filter="sedan">Sedan</button>
+            <button class="filter" data-filter="hatchback">Hatchback</button>
+          </div>
+
+          <div class="car-grid">
+            <article class="car-card" data-category="suv">
+              <div class="car-image">
+                <span class="status">Available</span>
+                <img
+                  src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=85"
+                  alt="White luxury SUV"
+                />
+                <button class="heart" aria-label="Save vehicle">
+                  <i data-lucide="heart"></i>
+                </button>
+              </div>
+              <div class="car-details">
+                <div>
+                  <p class="car-type">SUV · Automatic</p>
+                  <h3>Toyota Harrier</h3>
+                </div>
+                <div class="car-meta">
+                  <span><i data-lucide="fuel"></i> Petrol</span
+                  ><span><i data-lucide="gauge"></i> 48k km</span>
+                </div>
+                <div class="car-footer">
+                  <strong>GHS 285,000</strong
+                  ><a
+                    href="https://wa.me/233559540439?text=I'm%20interested%20in%20the%20Toyota%20Harrier"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Inquire about Toyota Harrier"
+                    ><i data-lucide="arrow-up-right"></i
+                  ></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="car-card" data-category="sedan">
+              <div class="car-image">
+                <span class="status">Available</span>
+                <img
+                  src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=85"
+                  alt="Silver luxury sedan"
+                />
+                <button class="heart" aria-label="Save vehicle">
+                  <i data-lucide="heart"></i>
+                </button>
+              </div>
+              <div class="car-details">
+                <div>
+                  <p class="car-type">Sedan · Automatic</p>
+                  <h3>Mercedes-Benz C300</h3>
+                </div>
+                <div class="car-meta">
+                  <span><i data-lucide="fuel"></i> Petrol</span
+                  ><span><i data-lucide="gauge"></i> 32k km</span>
+                </div>
+                <div class="car-footer">
+                  <strong>GHS 420,000</strong
+                  ><a
+                    href="https://wa.me/233559540439?text=I'm%20interested%20in%20the%20Mercedes-Benz%20C300"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Inquire about Mercedes-Benz C300"
+                    ><i data-lucide="arrow-up-right"></i
+                  ></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="car-card" data-category="hatchback">
+              <div class="car-image">
+                <span class="status">Available</span>
+                <img
+                  src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=85"
+                  alt="Modern red hatchback"
+                />
+                <button class="heart" aria-label="Save vehicle">
+                  <i data-lucide="heart"></i>
+                </button>
+              </div>
+              <div class="car-details">
+                <div>
+                  <p class="car-type">Hatchback · Automatic</p>
+                  <h3>Honda Fit Hybrid</h3>
+                </div>
+                <div class="car-meta">
+                  <span><i data-lucide="fuel"></i> Hybrid</span
+                  ><span><i data-lucide="gauge"></i> 29k km</span>
+                </div>
+                <div class="car-footer">
+                  <strong>GHS 168,000</strong
+                  ><a
+                    href="https://wa.me/233559540439?text=I'm%20interested%20in%20the%20Honda%20Fit%20Hybrid"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Inquire about Honda Fit Hybrid"
+                    ><i data-lucide="arrow-up-right"></i
+                  ></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about container" id="about">
+        <div class="about-image seller-image">
+          <img
+            src="assets/mr-paul-motors-promo.png"
+            alt="Mr. Paul Motors founder and vehicles"
+          />
+          <div class="seller-label">
+            <strong>Mr. Paul</strong><span>Vehicle dealer</span>
+          </div>
+        </div>
+        <div class="about-copy glass-card">
+          <div class="eyebrow"><span></span> Meet the seller</div>
+          <h2>Cars sold with <em>honesty.</em></h2>
+          <p>
+            I’m Mr. Paul, and I help customers find dependable vehicles at
+            clear, fair prices. From your first question to the handover, you’ll
+            deal directly with me — no pressure and no surprises.
+          </p>
+          <div class="benefits">
+            <article>
+              <i data-lucide="message-circle"></i>
+              <div>
+                <strong>Direct communication</strong
+                ><span>Ask questions and get honest answers quickly.</span>
+              </div>
+            </article>
+            <article>
+              <i data-lucide="car-front"></i>
+              <div>
+                <strong>Carefully selected cars</strong
+                ><span>Every vehicle is shown with its real details.</span>
+              </div>
+            </article>
+            <article>
+              <i data-lucide="handshake"></i>
+              <div>
+                <strong>Personal guidance</strong
+                ><span>Support before and after your purchase.</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact container" id="contact">
+        <div class="contact-panel glass-card">
+          <div>
+            <div class="eyebrow"><span></span> Let’s find your car</div>
+            <h2>Ready to get behind<br />the <em>wheel?</em></h2>
+          </div>
+          <div class="contact-actions">
+            <a
+              class="btn btn-primary"
+              href="https://wa.me/233559540439?text=Hello%20Mr.%20Paul%2C%20I%27m%20interested%20in%20your%20available%20cars"
+              target="_blank"
+              rel="noopener"
+              ><i data-lucide="message-circle"></i> Chat on WhatsApp</a
+            >
+            <a class="phone-link" href="tel:+233559540439"
+              ><i data-lucide="phone"></i
+              ><span><small>Call directly</small>+233 55 954 0439</span></a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <a class="brand" href="#top"
+          ><span class="brand-mark">MP</span
+          ><span><strong>Mr. Paul</strong><small>MOTORS</small></span></a
+        >
+        <p>
+          <a href="admin.html" aria-label="Mr. Paul Motors administration"
+            >© 2026 Mr. Paul Motors</a
+          >
+        </p>
+        <div class="socials">
+          <a
+            href="https://www.instagram.com/mrpaulmotors1"
+            target="_blank"
+            rel="noopener"
+            aria-label="Instagram"
+            ><svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+              <rect
+                x="3"
+                y="3"
+                width="18"
+                height="18"
+                rx="5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" /></svg
+          ></a>
+          <a
+            href="https://www.facebook.com/mrpaulmotors1"
+            target="_blank"
+            rel="noopener"
+            aria-label="Facebook"
+            ><svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M13.7 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.6V13h2.7v8h3.4Z"
+              /></svg
+          ></a>
+          <a
+            href="https://wa.me/233559540439?text=Hello%20Mr.%20Paul%2C%20I%27m%20interested%20in%20your%20available%20cars"
+            target="_blank"
+            rel="noopener"
+            aria-label="WhatsApp"
+            ><i data-lucide="message-circle"></i
+          ></a>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      class="floating-whatsapp"
+      href="https://wa.me/233559540439?text=Hello%20Mr.%20Paul%2C%20I%27m%20interested%20in%20your%20available%20cars"
+      target="_blank"
+      rel="noopener"
+      aria-label="Chat on WhatsApp"
+      ><i data-lucide="message-circle"></i
+    ></a>
+    <script src="script.js"></script>
+  </body>
+</html>

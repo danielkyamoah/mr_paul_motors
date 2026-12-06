@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mr. Paul Motors — Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body class="admin-body">
+    <main class="admin-shell">
+      <section id="loginView" class="login-card">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">MP</span
+          ><span><strong>Mr. Paul</strong><small>MOTORS</small></span></a
+        >
+        <div class="admin-heading">
+          <div class="eyebrow"><span></span> Staff access</div>
+          <h1>Welcome back</h1>
+        </div>
+        <form id="loginForm" class="admin-form">
+          <label
+            >Email<input id="email" type="email" autocomplete="email" required
+          /></label>
+          <label
+            >Password<input
+              id="password"
+              type="password"
+              autocomplete="current-password"
+              required
+          /></label>
+          <button class="admin-primary" type="submit">
+            Sign in <i data-lucide="arrow-right"></i>
+          </button>
+          <p id="loginMessage" class="form-message"></p>
+        </form>
+      </section>
+
+      <section id="dashboardView" class="dashboard hidden">
+        <aside class="admin-sidebar">
+          <a class="brand" href="index.html"
+            ><span class="brand-mark">MP</span
+            ><span><strong>Mr. Paul</strong><small>MOTORS</small></span></a
+          >
+          <button id="signOut" class="sign-out">
+            <i data-lucide="log-out"></i> Sign out
+          </button>
+        </aside>
+        <div class="admin-content">
+          <div class="admin-heading">
+            <div>
+              <div class="eyebrow"><span></span> Inventory</div>
+              <h1>Add a vehicle</h1>
+            </div>
+          </div>
+          <form id="vehicleForm" class="vehicle-form">
+            <div class="form-grid">
+              <label
+                >Vehicle name<input
+                  name="name"
+                  placeholder="Toyota Harrier"
+                  required
+              /></label>
+              <label
+                >Category<select name="category">
+                  <option>SUV</option>
+                  <option>Sedan</option>
+                  <option>Hatchback</option>
+                  <option>Coupe</option>
+                  <option>Pickup</option>
+                </select></label
+              >
+              <label
+                >Price (GHS)<input
+                  name="price"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="285000"
+                  required
+              /></label>
+              <label
+                >Transmission<select name="transmission">
+                  <option>Automatic</option>
+                  <option>Manual</option>
+                  <option>CVT</option>
+                </select></label
+              >
+              <label
+                >Fuel<select name="fuel">
+                  <option>Petrol</option>
+                  <option>Diesel</option>
+                  <option>Hybrid</option>
+                  <option>Electric</option>
+                </select></label
+              >
+              <label
+                >Mileage<input name="mileage" placeholder="48k km"
+              /></label>
+            </div>
+            <label class="upload-zone">
+              <input
+                id="mediaFiles"
+                type="file"
+                accept="image/*,video/*"
+                multiple
+              />
+              <span class="upload-icon"
+                ><i data-lucide="upload-cloud"></i
+              ></span>
+              <strong>Add photos or videos</strong>
+              <small>Choose multiple files — images and videos supported</small>
+            </label>
+            <div id="uploadPreview" class="upload-preview"></div>
+            <label class="availability"
+              ><input name="is_available" type="checkbox" checked /> Available
+              for sale</label
+            >
+            <button id="publishButton" class="admin-primary" type="submit">
+              Publish vehicle <i data-lucide="send"></i>
+            </button>
+            <p id="publishMessage" class="form-message"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <script src="admin.js"></script>
+  </body>
+</html>
