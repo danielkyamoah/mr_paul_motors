@@ -696,10 +696,11 @@ footer {
 }
 .floating-whatsapp {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
-  width: 56px;
-  height: 56px;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: clamp(48px, 12vw, 52px);
+  height: clamp(48px, 12vw, 52px);
+  aspect-ratio: 1;
   border-radius: 50%;
   background: #25d366;
   color: white;
@@ -707,9 +708,16 @@ footer {
   place-items: center;
   z-index: 20;
   box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35);
+  line-height: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 .floating-whatsapp svg {
-  width: 24px;
+  width: clamp(21px, 6vw, 24px);
+  height: clamp(21px, 6vw, 24px);
+  flex: none;
+}
+body.menu-open .floating-whatsapp {
+  display: none;
 }
 @keyframes fade-up {
   from {
@@ -980,12 +988,6 @@ footer {
   }
   footer {
     height: 110px;
-  }
-  .floating-whatsapp {
-    width: 50px;
-    height: 50px;
-    right: 16px;
-    bottom: 16px;
   }
 }
 @media (max-width: 420px) {
