@@ -2,7 +2,6 @@
 
     lucide.createIcons();
 
-
     const config = window.MR_PAUL_SUPABASE;
     const loginView = document.querySelector('#loginView');
     const dashboardView = document.querySelector('#dashboardView');
@@ -40,6 +39,7 @@
         const signedIn = Boolean(data.session);
         loginView.classList.toggle('hidden', signedIn);
         dashboardView.classList.toggle('hidden', !signedIn);
+        if (signedIn) loadAdminVehicles();
     }
 
     loginForm.addEventListener('submit', async event => {
@@ -76,6 +76,7 @@
         }
 
         loginButton.disabled = false;
+        loginMessage.textContent = '';
         await refreshSession();
     });
 
@@ -118,6 +119,8 @@
         event.preventDefault();
         if (!supabase) return;
 
+        // event.currentTarget becomes null after an await, so keep the form in a variable.
+        const formEl = event.currentTarget;
         const button = document.querySelector('#publishButton');
         const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
 
@@ -129,8 +132,11 @@
         button.disabled = true;
         publishMessage.textContent = 'Publishing…';
 
+        let insertedId = null;
+        let finished = false;
+
         try {
-            const form = new FormData(event.currentTarget);
+            const form = new FormData(formEl);
             const vehicle = {
                 name: form.get('name'),
                 category: form.get('category'),
@@ -148,6 +154,7 @@
                 .single();
 
             if (insertError) throw insertError;
+            insertedId = inserted.id;
 
             const media = [];
             for (const file of [...mediaInput.files]) {
@@ -173,10 +180,17 @@
                 if (updateError) throw updateError;
             }
 
+            finished = true;
             publishMessage.textContent = 'Vehicle published successfully.';
-            event.currentTarget.reset();
+            formEl.reset();
             preview.innerHTML = '';
         } catch (error) {
+            // If something failed after the car row was created, remove the half-finished row
+            // so you don't end up with duplicates when you try again.
+            if (insertedId && !finished) {
+                await supabase.from('vehicles').delete().eq('id', insertedId);
+            }
+
             const message = String(error.message || error);
             if (/permission denied|row-level security|not authorized/i.test(message)) {
                 publishMessage.textContent = 'Permission denied. Run the updated supabase.sql in Supabase, then sign out and sign back in.';
@@ -189,4 +203,106 @@
             button.disabled = false;
         }
     });
+
+    const vehicleList = document.querySelector('#adminVehicleList');
+    const refreshVehiclesButton = document.querySelector('#refreshVehicles');
+
+    const escapeAdminHtml = value => String(value ?? '').replace(/[&<>'"]/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+    })[character]);
+
+    async function loadAdminVehicles() {
+        if (!supabase || !vehicleList) return;
+
+        const { data, error } = await supabase
+            .from('vehicles')
+            .select('*')
+            .order('created_at', { ascending: false });
+
+        if (error) {
+            vehicleList.innerHTML = `<p class="form-message">Could not load vehicles: ${escapeAdminHtml(error.message)}</p>`;
+            return;
+        }
+
+        if (!data?.length) {
+            vehicleList.innerHTML = '<p class="form-message">No vehicles published yet.</p>';
+            return;
+        }
+
+        vehicleList.innerHTML = data.map(vehicle => {
+            const media = Array.isArray(vehicle.media) ? vehicle.media : [];
+            const image = media.find(item => item.type?.startsWith('image'))?.url;
+
+            return `
+          <article class="admin-vehicle" data-vehicle-id="${vehicle.id}">
+            ${image
+                    ? `<img src="${escapeAdminHtml(image)}" alt="${escapeAdminHtml(vehicle.name)}" />`
+                    : '<div class="admin-vehicle-placeholder"><i data-lucide="car-front"></i></div>'}
+            <div class="admin-vehicle-info">
+              <p>${escapeAdminHtml(vehicle.category || 'Vehicle')}</p>
+              <h3>${escapeAdminHtml(vehicle.name)}</h3>
+              <strong>${escapeAdminHtml(vehicle.price ? `GHS ${Number(vehicle.price).toLocaleString('en-GH')}` : 'Price on request')}</strong>
+            </div>
+            <button class="delete-vehicle" type="button" data-delete-id="${vehicle.id}" data-vehicle-name="${escapeAdminHtml(vehicle.name)}">
+              <i data-lucide="trash-2"></i><span>Delete</span>
+            </button>
+          </article>`;
+        }).join('');
+
+        lucide.createIcons();
+    }
+
+    async function deleteVehicle(button) {
+        const id = button.dataset.deleteId;
+        const name = button.dataset.vehicleName || 'this vehicle';
+        if (!id || !window.confirm(`Delete ${name}? This cannot be undone.`)) return;
+
+        button.disabled = true;
+
+        try {
+            const { data: vehicle, error: fetchError } = await supabase
+                .from('vehicles')
+                .select('media')
+                .eq('id', id)
+                .single();
+            if (fetchError) throw fetchError;
+
+            const media = Array.isArray(vehicle.media) ? vehicle.media : [];
+            const storagePaths = media.map(item => {
+                const marker = `/object/public/${config.storageBucket}/`;
+                const index = String(item.url || '').indexOf(marker);
+                return index >= 0 ? decodeURIComponent(String(item.url).slice(index + marker.length)) : null;
+            }).filter(Boolean);
+
+            if (storagePaths.length) {
+                const { error: storageError } = await supabase.storage
+                    .from(config.storageBucket)
+                    .remove(storagePaths);
+                if (storageError) throw storageError;
+            }
+
+            const { error: deleteError } = await supabase
+                .from('vehicles')
+                .delete()
+                .eq('id', id);
+            if (deleteError) throw deleteError;
+
+            await loadAdminVehicles();
+        } catch (error) {
+            button.disabled = false;
+            vehicleList.insertAdjacentHTML('afterbegin', `<p class="form-message">Could not delete vehicle: ${escapeAdminHtml(error.message || error)}</p>`);
+        }
+    }
+
+    refreshVehiclesButton?.addEventListener('click', loadAdminVehicles);
+    vehicleList?.addEventListener('click', event => {
+        const button = event.target.closest('[data-delete-id]');
+        if (button) deleteVehicle(button);
+    });
+
+    if (supabase) {
+        supabase.auth.onAuthStateChange((_event, session) => {
+            if (session) loadAdminVehicles();
+        });
+    }
 })();

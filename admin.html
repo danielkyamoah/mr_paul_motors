@@ -130,6 +130,28 @@
             </button>
             <p id="publishMessage" class="form-message"></p>
           </form>
+          <section
+            class="manage-vehicles"
+            aria-labelledby="manageVehiclesTitle"
+          >
+            <div class="manage-heading">
+              <div>
+                <div class="eyebrow"><span></span> Current listings</div>
+                <h2 id="manageVehiclesTitle">Manage vehicles</h2>
+              </div>
+              <button
+                id="refreshVehicles"
+                class="refresh-button"
+                type="button"
+                aria-label="Refresh vehicle list"
+              >
+                <i data-lucide="refresh-cw"></i>
+              </button>
+            </div>
+            <div id="adminVehicleList" class="admin-vehicle-list">
+              <p class="form-message">Loading vehicles…</p>
+            </div>
+          </section>
         </div>
       </section>
     </main>
