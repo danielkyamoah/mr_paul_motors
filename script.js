@@ -176,3 +176,75 @@ const prepareReveals = () => {
 };
 
 prepareReveals();
+
+const whatsappButton = document.querySelector('.floating-whatsapp');
+
+if (whatsappButton && window.matchMedia('(max-width: 720px)').matches) {
+  let drag = null;
+  let moved = false;
+
+  const positionButton = (left, top) => {
+    const rect = whatsappButton.getBoundingRect?.() || whatsappButton.getBoundingClientRect();
+    const maxLeft = Math.max(8, document.documentElement.clientWidth - rect.width - 8);
+    const maxTop = Math.max(8, document.documentElement.scrollHeight - rect.height - 8);
+
+    whatsappButton.style.left = `${Math.min(Math.max(8, left), maxLeft)}px`;
+    whatsappButton.style.top = `${Math.min(Math.max(8, top), maxTop)}px`;
+    whatsappButton.style.right = 'auto';
+    whatsappButton.style.bottom = 'auto';
+  };
+
+  const savedPosition = (() => {
+    try { return JSON.parse(localStorage.getItem('mr-paul-whatsapp-position')); }
+    catch { return null; }
+  })();
+
+  if (savedPosition) {
+    positionButton(savedPosition.left, savedPosition.top);
+  }
+
+  whatsappButton.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+
+    const rect = whatsappButton.getBoundingClientRect();
+    drag = {
+      pointerId: event.pointerId,
+      offsetX: event.clientX - rect.left,
+      offsetY: event.clientY - rect.top,
+    };
+    moved = false;
+    whatsappButton.classList.add('dragging');
+    whatsappButton.setPointerCapture(event.pointerId);
+  });
+
+  whatsappButton.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+
+    moved = true;
+    const left = event.clientX - drag.offsetX;
+    const top = event.clientY - drag.offsetY + window.scrollY;
+    positionButton(left, top);
+  });
+
+  const finishDrag = event => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+
+    const rect = whatsappButton.getBoundingClientRect();
+    localStorage.setItem('mr-paul-whatsapp-position', JSON.stringify({
+      left: rect.left,
+      top: rect.top + window.scrollY,
+    }));
+
+    drag = null;
+    whatsappButton.classList.remove('dragging');
+  };
+
+  whatsappButton.addEventListener('pointerup', finishDrag);
+  whatsappButton.addEventListener('pointercancel', finishDrag);
+  whatsappButton.addEventListener('click', event => {
+    if (moved) {
+      event.preventDefault();
+      moved = false;
+    }
+  });
+}
